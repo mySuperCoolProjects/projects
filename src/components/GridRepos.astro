@@ -1,0 +1,69 @@
+---
+interface Props {
+  start: number;
+  end: number;
+  hideNextArrow?: boolean;
+  hidePrevArrow?: boolean;
+}
+
+const {
+  start = 1,
+  end = 100,
+  hideNextArrow = false,
+  hidePrevArrow = false
+} = Astro.props;
+import { baseUrl, generateData } from '@/utils/functions';
+const repos = generateData({ start, end });
+import Layout from '@/layouts/Layout.astro';
+const title = `${start} - ${end}`;
+const imageArrow = baseUrl('/assets/right.svg');
+
+const pageSize = end - start + 1; // el tamaño del rango
+const prevStart = Math.max(1, start - pageSize); // no ir por debajo de 1
+const prevEnd = start - 1; // el anterior final
+const nextStart = end + 1;
+const nextEnd = end + pageSize;
+
+const pathPrevUrl = `${prevStart}-${prevEnd}/`;
+const nextPathUrl = `${nextStart}-${nextEnd}/`;
+
+const prevPageUrl = baseUrl(pathPrevUrl);
+const nextPageUrl = baseUrl(nextPathUrl);
+---
+
+<Layout title={title}>
+  {
+    repos.map(a => (
+      <a
+        href={a.href}
+        class={`item item-${a.item}`}
+        style={a.style}
+        tabindex={a.item}
+      />
+    ))
+  }
+
+  {
+    !hidePrevArrow && (
+      <a type='button' class='button prev' href={prevPageUrl}>
+        <div class='button-top'>
+          <img src={imageArrow} alt='left arrow' />
+        </div>
+        <div class='button-bottom' />
+        <div class='button-base' />
+      </a>
+    )
+  }
+
+  {
+    !hideNextArrow && (
+      <a type='button' class='button next' href={nextPageUrl}>
+        <div class='button-top'>
+          <img src={imageArrow} alt='right arrow' />
+        </div>
+        <div class='button-bottom' />
+        <div class='button-base' />
+      </a>
+    )
+  }
+</Layout>
