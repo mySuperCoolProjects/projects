@@ -1,10 +1,9 @@
 ---
-description: Commitea y pushea a origin/main — GitHub Actions testea y despliega
+description: Commitea, pushea a origin/main y ejecuta pnpm run deploy
 ---
 
-Commitea todo el trabajo pendiente y haz `git push origin main`. No ejecutes tests
-ni release en local: el workflow `CI` los hace en su propio entorno y publica en
-Wix si todo pasa.
+Commitea todo el trabajo pendiente, haz `git push origin main` y, tras un push
+correcto, ejecuta `pnpm run deploy` para publicar sin depender de GitHub Actions.
 
 ## Fase 0 — Cuenta de GitHub según `astro.config.mjs`
 
@@ -58,7 +57,8 @@ Solo cuando el commit no se explica en una línea: línea en blanco tras el subj
 
 ## Fase 2 — Push a origin/main
 
-6. `git fetch origin` y, si `main` está adelantada respecto a `origin/main`, haz `git push origin main`. No ejecutes `npm run check`, `npm test`, `npm run build` ni `wix release`: CI ya lo hace.
-7. Si el push es rechazado (remoto adelantado), NO hagas force-push: avisa y pregunta cómo proceder (pull/rebase).
+6. `git fetch origin` y, si `main` está adelantada respecto a `origin/main`, haz `git push origin main`.
+7. Si el push es rechazado (remoto adelantado), NO hagas force-push: avisa y pregunta cómo proceder (pull/rebase) y no ejecutes el deploy.
+8. Solo si el push a `origin/main` tuvo éxito, ejecuta `pnpm run deploy` para publicar la web.
 
-Al terminar, muestra: hashes de los commits creados (uno por línea), hash del último commit pusheado y estado de la rama.
+Al terminar, muestra: hashes de los commits creados (uno por línea), hash del último commit pusheado, resultado del deploy y estado de la rama.
